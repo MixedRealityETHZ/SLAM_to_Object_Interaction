@@ -1,0 +1,47 @@
+nodes:
+  pose_manager:
+    enabled: true
+    parameters:
+      topic: /quest_pose
+      buffer_size: 100
+      zmq_bind_address: tcp://0.0.0.0:6001
+
+  pointcloud_publisher:
+    enabled: true
+    parameters:
+      cloud_zmq_address: tcp://127.0.0.1:5555
+      mask_zmq_address: tcp://127.0.0.1:5556
+      frame_id: map
+      topic: /ply_lidar_points
+      mask_radius: 0.005
+      state_server_address: tcp://127.0.0.1:6002
+      publish_threshold: 3.0
+      save_first_masked_cloud: true
+      first_cloud_output: run/first_masked_cloud.ply
+
+  hand_pose_logger:
+    enabled: true
+    parameters:
+      hand_pose_topic: /unity/controller_pose
+      state_server_address: tcp://127.0.0.1:6002
+      save_threshold: 2.5
+      cloud_filename: pointcloud.ply
+      log_file: run/hand_points.jsonl
+      jsonl2points_script: ./segmentor/jsonl2points.py
+      jsonl2points_output: run/points.json
+      negative_pose_topic: /unity/negative_pose
+      start_topic: /unity/start_slam
+      jsonl2points_delay: 3.0
+
+  shutdown_bridge:
+    enabled: true
+    parameters:
+      stop_topic: /unity/stop_slam
+      segmentation_topic: /segmentation_ready
+      ply_scan_list_topic: /ply_scan_list
+      frame_id: map
+      run_directory: run/outputs
+      recursive: true
+      file_extension: .ply
+      state_server: tcp://127.0.0.1:6002
+      state_server_timeout: 5.0
