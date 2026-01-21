@@ -7,3 +7,6 @@
 [submodule "sam2"]
 	path = sam2
 	url = https://github.com/dle0002/sam2.git
+[submodule "quest_code"]
+	path = quest_code
+	url = https://github.com/Aloha-Churchill/mixed-reality-2025/
